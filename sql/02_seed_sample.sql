@@ -8,13 +8,16 @@ INSERT INTO `role` (`id`, `nama_role`, `akses_kas`) VALUES
   (3, 'operator', 0),
   (4, 'peserta', 0);
 
+-- Password ter-hash bcrypt (password_hash PHP PASSWORD_BCRYPT)
+-- Kredensial uji (plaintext): nana_admin/admin123, azka_kas/bendahara123, alex_ops/operator123,
+-- kapten_polindra/tim01, kapten_garuda/tim02, kapten_cyber/tim03
 INSERT INTO `user` (`id`, `id_role`, `username`, `password`, `nama`, `active`) VALUES
-  (1, 1, 'nana_admin', 'admin123', 'Nana Irawan', 1),
-  (2, 2, 'azka_kas', 'bendahara123', 'Muhammad Azka Syamil J.', 1),
-  (3, 3, 'alex_ops', 'operator123', 'Alexander Raynanda W.', 1),
-  (4, 4, 'kapten_polindra', 'tim01', 'Rizky Pratama', 1),
-  (5, 4, 'kapten_garuda', 'tim02', 'Dimas Saputra', 1),
-  (6, 4, 'kapten_cyber', 'tim03', 'Fajar Nugroho', 1);
+  (1, 1, 'nana_admin', '$2y$12$WlRJRIK5SMiaXLOksusQcORBW9bmZpGN4QjtrWOedX.HbbSFbym..', 'Nana Irawan', 1),
+  (2, 2, 'azka_kas', '$2y$12$5pE7RBjgFf9rPgQ3XNX6ducvQ/GGm4Ef30K8ZhmotqIyODFpz57q.', 'Muhammad Azka Syamil J.', 1),
+  (3, 3, 'alex_ops', '$2y$12$TU5AT7AUS3BY2bEtvN41YOzZUPNOHHbU2.7TJN2wgdhSoq9Pq0fnm', 'Alexander Raynanda W.', 1),
+  (4, 4, 'kapten_polindra', '$2y$12$nmBhH2jpvJDobPDPpad30.96gYRABb0DtPqC30B116uuw8eyLO3uG', 'Rizky Pratama', 1),
+  (5, 4, 'kapten_garuda', '$2y$12$rKtR0suIJC62QUaodOgeqO6Qte8AQ4xAYr5vddSrKxZ0D8Sf9PuW.', 'Dimas Saputra', 1),
+  (6, 4, 'kapten_cyber', '$2y$12$wDaC5jTFf1yrWZrK1LtDbOlaN71ArgwQMWwn6tOt.ctr9XL5mXLhC', 'Fajar Nugroho', 1);
 
 INSERT INTO `cabang_game` (`id`, `nama_game`, `singkatan`, `ukuran_tim_inti`, `biaya_registrasi`, `active`) VALUES
   (1, 'Mobile Legends: Bang Bang', 'MLBB', 5, 150000, 1),
@@ -71,13 +74,14 @@ INSERT INTO `pertandingan` (`id`, `id_fase`, `kode_match`, `babak`, `tanggal`, `
   (9, 2, 'PO-LB-R1', 'Lower Bracket R1', '2026-12-06', '14:00:00', 6, 3, 1, 2, 5, 'LIVE', NULL),
   (10, 2, 'PO-UB-FIN', 'Upper Bracket Final', '2026-12-06', '18:30:00', 1, 2, 0, 0, 5, 'TERJADWAL', NULL);
 
-INSERT INTO `klasemen` (`id`, `id_fase`, `id_tim`, `main`, `menang`, `kalah`, `game_win`, `game_lose`, `net_game_win`, `poin`) VALUES
-  (1, 1, 1, 3, 3, 0, 6, 1, 5, 3),
-  (2, 1, 2, 2, 1, 1, 2, 2, 0, 1),
-  (3, 1, 3, 2, 1, 1, 3, 3, 0, 1),
-  (4, 1, 6, 2, 1, 1, 2, 3, -1, 1),
-  (5, 1, 5, 1, 0, 1, 1, 2, -1, 0),
-  (6, 1, 4, 2, 0, 2, 1, 4, -3, 0);
+-- net_game_win dihitung otomatis oleh generated column (game_win - game_lose)
+INSERT INTO `klasemen` (`id`, `id_fase`, `id_tim`, `main`, `menang`, `kalah`, `game_win`, `game_lose`, `poin`) VALUES
+  (1, 1, 1, 3, 3, 0, 6, 1, 3),
+  (2, 1, 2, 2, 1, 1, 2, 2, 1),
+  (3, 1, 3, 2, 1, 1, 3, 3, 1),
+  (4, 1, 6, 2, 1, 1, 2, 3, 1),
+  (5, 1, 5, 1, 0, 1, 1, 2, 0),
+  (6, 1, 4, 2, 0, 2, 1, 4, 0);
 
 INSERT INTO `metode_pembayaran` (`id`, `keterangan`, `beban_persen`) VALUES
   (1, 'Tunai', 0),

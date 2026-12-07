@@ -130,7 +130,7 @@ CREATE TABLE `klasemen` (
     `kalah` INT NOT NULL DEFAULT 0,
     `game_win` INT NOT NULL DEFAULT 0,
     `game_lose` INT NOT NULL DEFAULT 0,
-    `net_game_win` INT NOT NULL DEFAULT 0,
+    `net_game_win` INT GENERATED ALWAYS AS (`game_win` - `game_lose`) STORED,
     `poin` INT NOT NULL DEFAULT 0,
     INDEX `idx_klasemen_fase` (`id_fase`),
     INDEX `idx_klasemen_tim` (`id_tim`),
